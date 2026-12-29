@@ -7,8 +7,8 @@ Correspondence: everton.granemann@ucpel.edu.br
 --------------------------
 This archive contains the model, scripts, numerical outputs and checks
 supporting Figures 1-8 and Tables 1-2 of the article, and the numerical
-analyses in the accompanying Supporting Information (Tables S1-S2 and
-Figure S1). All observations in this archive are simulated. All dynamical
+analyses in the accompanying Supporting Information (Tables S1-S4 and
+Figures S1-S3). All observations in this archive are simulated. All dynamical
 variables and simulation times are dimensionless.
 
 Extract the entire archive. Open a terminal in the directory containing
@@ -50,6 +50,11 @@ Sections 4.1, 4.4    09_revision_checks.py               09
 
 Tables S1-S2 and Figure S1 have their own README.txt, code, data and
 instructions in Boundary_Convergence_Code/. See Section 5 below.
+For Sections S3-S5 use Additional_tests/README.md. It covers Figure S2
+and Table S3 (three initial states on the full 484 x 724 grid), Figure S3
+(four phases on the 400 x 400 basin grid) and Table S4 (the constant
+control and six sinusoidal protocols over common observation windows).
+Run those analyses separately from run_main.py.
 
 3. Reading the files
 --------------------
@@ -96,7 +101,10 @@ not establish chaos. Refer to Sections 3.1-3.2 for the numerical criteria.
     unresolved. lle and mean_x share the same 400 by 400 grid.
     multistability_screen.csv contains the separate exploratory screen.
 07  The six protocols give the exponent, detected period, mean, extrema
-    and peak-to-peak biomass. robustness_cut.npz contains ratio and four
+    and peak-to-peak biomass. The red dashed line in Figure 8(a) marks
+    the constant equilibrium x*=0.006590. Its six markers use 600 cycles
+    after 800 discarded cycles. For equal elapsed times use matched.csv
+    in Additional_tests/, which includes the control transient. robustness_cut.npz contains ratio and four
     curves. Read the exact array keys with np.load(path).files. The two
     perturbed gamma keys retain the LaTeX labels of the plots.
 08  case_1 through case_4 match columns a/e through d/h of Figure 7.

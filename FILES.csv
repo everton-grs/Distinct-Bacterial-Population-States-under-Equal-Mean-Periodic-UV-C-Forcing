@@ -1,24 +1,23 @@
 relative_path,article_location,bytes
-README.md,General,3926
-GUIDE.txt,General,10019
-requirements.txt,General,77
-verify.py,General,2634
-run_main.py,General,1346
-main/01_single_run.py,Figure 2,8814
-main/02_unforced_reference.py,Figure 1,5521
-main/03_candidate_convergence.py,Section 4.2,748
-main/03_validate_fast.py,Section 4.2,371
-main/05_bifurcation_cuts.py,Figure 5,2012
-main/06_multistability_basin.py,Figure 6,2510
-main/06_multistability_search.py,Figure 6,1167
-main/07_equal_mean_robustness.py,Figure 8,3309
-main/08_representative_attractors.py,Figure 7,3308
-main/09_revision_checks.py,Tables 1 and 2; Sections 4.1 and 4.4,2933
-main/10_near_zero.py,Section 4.2,961
-main/basin_batch.py,Figure 6,1237
-main/dynamics_fast.py,General,6396
-main/run_global_maps_v6.py,Figures 3 and 4,4378
-main/basin_batch.cpp,Figure 6,2257
+Additional_tests/FigS2.pdf,Section S3 and Table S3,68151
+Additional_tests/FigS3.pdf,Section S4 and Figure S3,34934
+Additional_tests/README.md,Sections S3-S5,3714
+Additional_tests/SHA256SUMS.txt,Sections S3-S5,1388
+Additional_tests/control.py,Figure 8a,1505
+Additional_tests/figure8a.png,Figure 8a,190634
+Additional_tests/map_IC1.npz,Section S3 and Table S3,3034675
+Additional_tests/map_IC2.npz,Section S3 and Table S3,3038979
+Additional_tests/map_IC3.npz,Section S3 and Table S3,3044309
+Additional_tests/map_io.py,Section S3 and Table S3,1114
+Additional_tests/matched.cpp,Section S5 and Table S4,1191
+Additional_tests/matched.csv,Section S5 and Table S4,1245
+Additional_tests/phase.cpp,Section S4 and Figure S3,2276
+Additional_tests/phase.npz,Section S4 and Figure S3,1426121
+Additional_tests/phase.py,Section S4 and Figure S3,1062
+Additional_tests/plots.py,Sections S3-S5,2789
+Additional_tests/test.cpp,Section S3 and Table S3,2698
+Additional_tests/test.py,Section S3 and Table S3,1192
+Additional_tests/verify_additional.py,Sections S3-S5,1834
 Boundary_Convergence_Code/README.txt,Supporting Information S1 and S2,2763
 Boundary_Convergence_Code/analyze.py,Supporting Information S1 and S2,3122
 Boundary_Convergence_Code/boundary.csv,Supporting Information S1 and S2,18313
@@ -31,6 +30,8 @@ Boundary_Convergence_Code/intervals.csv,Supporting Information S1 and S2,3975
 Boundary_Convergence_Code/pairs.csv,Supporting Information S1 and S2,812
 Boundary_Convergence_Code/refined.csv,Supporting Information S1 and S2,28537
 Boundary_Convergence_Code/results.txt,Supporting Information S1 and S2,1349
+GUIDE.txt,General,10606
+README.md,General,5009
 data/output_01_single_run/poincare.csv,Figure 2,9008
 data/output_01_single_run/summary.txt,Figure 2,192
 data/output_01_single_run/trajectory.csv,Figure 2,3600083
@@ -64,3 +65,21 @@ data/output_09_revision_checks/table1.csv,Tables 1 and 2; Sections 4.1 and 4.4,1
 data/output_09_revision_checks/table2.csv,Tables 1 and 2; Sections 4.1 and 4.4,390
 data/output_09_revision_checks/table2_points.csv,Tables 1 and 2; Sections 4.1 and 4.4,192491
 data/output_10_near_zero/near_zero.csv,Section 4.2,119341
+main/01_single_run.py,Figure 2,8814
+main/02_unforced_reference.py,Figure 1,5521
+main/03_candidate_convergence.py,Section 4.2,748
+main/03_validate_fast.py,Section 4.2,371
+main/05_bifurcation_cuts.py,Figure 5,2012
+main/06_multistability_basin.py,Figure 6,2510
+main/06_multistability_search.py,Figure 6,1167
+main/07_equal_mean_robustness.py,Figure 8,3516
+main/08_representative_attractors.py,Figure 7,3308
+main/09_revision_checks.py,Tables 1 and 2; Sections 4.1 and 4.4,2933
+main/10_near_zero.py,Section 4.2,961
+main/basin_batch.cpp,Figure 6,2257
+main/basin_batch.py,Figure 6,1237
+main/dynamics_fast.py,General,6396
+main/run_global_maps_v6.py,Figures 3 and 4,4378
+requirements.txt,General,77
+run_main.py,General,1346
+verify.py,General,2820

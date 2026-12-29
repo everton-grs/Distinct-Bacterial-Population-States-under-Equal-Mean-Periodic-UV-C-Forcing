@@ -44,3 +44,7 @@ for file in (root/'data').rglob('*.npz'):
     with np.load(file,allow_pickle=False) as f:
         for key in f.files: assert np.isfinite(f[key]).all(), (file,key)
 print('All NPZ arrays are finite.')
+
+# Run the supplemental checks in their own import context.
+import subprocess, sys
+subprocess.run([sys.executable, '-B', str(root/'Additional_tests'/'verify_additional.py')],check=True)

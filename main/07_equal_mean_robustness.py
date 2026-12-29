@@ -25,6 +25,11 @@ rows=np.array(rows,float)
 np.savetxt(OUT/'equal_mean_equal_amplitude_protocols.csv',rows,delimiter=',',header='Omega_over_OmegaBio,LLE,period,mean_x,min_x,max_x,peak_to_peak_x',comments='')
 # compact comparison figure
 fig,ax=plt.subplots(figsize=(6.6,4.8),constrained_layout=True)
+# Constant-irradiance equilibrium on the lower substrate branch.
+q=delta+gamma
+s_eq=2*q*ks/(1-q+np.sqrt((1-q)**2-4*q*q*ks/ki))
+x_eq=delta*(1-s_eq)/q
+ax.axhline(x_eq,color='#b3391e',ls='--',lw=1.45,zorder=1)
 ax.errorbar(rows[:,0],rows[:,3],yerr=[rows[:,3]-rows[:,4],rows[:,5]-rows[:,3]],fmt='o',capsize=3)
 ymin = min(0.0, np.min(rows[:,4]))
 ymax = 1.14*np.max(rows[:,5])
