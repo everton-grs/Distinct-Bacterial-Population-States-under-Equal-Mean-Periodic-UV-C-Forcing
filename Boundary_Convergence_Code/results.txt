@@ -1,0 +1,38 @@
+Cuts, endpoints, quarter-grid: periodic, positive, unresolved
+[[4948  638  192]
+ [5002  598  178]
+ [5000  600  178]]
+Consecutive matches: [5647 5762]
+[[42 41  0]
+ [43 38  2]
+ [59 21  3]
+ [60 21  2]
+ [60 21  2]
+ [63 19  1]
+ [64 18  1]]
+Consecutive matches: [70 63 80 79 80 82]
+[[167  53  13]
+ [168  52  13]
+ [168  52  13]]
+Consecutive matches: [232 233]
+Cuts: original vs refined 5646
+Endpoint contrasts: [50 36 21 21 21 19 18]
+Endpoint matches with original: [83 70 63 63 63 61 60]
+Final vs original endpoint counts [[64 18  1]] 60
+Final vs original periodic retained 42
+Intervals with adjacent contrast: [14 13 13]
+Intervals with opposite endpoints: [19 18 18]
+Intervals with both classes: [19 18 18]
+All periodic: [27 28 28]
+All positive: [0 0 0]
+Unresolved anywhere: [9 9 9]
+Quarter segments with direct transitions: [14 13 13]
+0 1 same presence 49 same crossing locations 49 same five labels 49 common transitions 13
+1 2 same presence 50 same crossing locations 50 same five labels 50 common transitions 13
+0 2 same presence 49 same crossing locations 49 same five labels 49 common transitions 13
+All three, same nonempty locations: 13
+All three, intersections: 13
+Table S1 rows 1 and 5: endpoint matches 63
+Identical periods throughout the final interval: 28
+Unresolved plus opposing endpoints: [5 5 5]
+Unresolved with direct contrast: [0 0 0]

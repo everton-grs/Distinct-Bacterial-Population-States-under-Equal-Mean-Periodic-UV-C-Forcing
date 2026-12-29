@@ -1,0 +1,15 @@
+Grid: 484 x 724 = 350416
+Omega/Omega_bio: 0.500 to 3.000
+LLE > 3e-4: 18017 points (5.14%)
+LLE < -3e-4: 325070 points (92.77%)
+|LLE| <= 3e-4: 7329 points (2.09%)
+Computation time (scan only): 197.393 s
+period category 1: 153175
+period category 2: 119206
+period category 3: 29770
+period category 4: 14767
+period category 5: 301
+period category 6: 4275
+period category 7: 42
+period category 8: 1735
+period category 9: 1031

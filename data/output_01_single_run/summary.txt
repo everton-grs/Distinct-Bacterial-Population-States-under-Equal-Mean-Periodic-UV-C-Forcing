@@ -1,0 +1,4 @@
+UV-C-forced bacterial model: single-run diagnostic
+------------------------------------------------
+Forcing period T = 73.114663
+Largest Lyapunov exponent = 0.00393354 (dimensionless time^-1)

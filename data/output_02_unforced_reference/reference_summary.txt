@@ -1,0 +1,32 @@
+Unforced/reference dynamics (A = 0)
+-----------------------------------
+delta = 0.0023697
+kappa_S = 0.28748
+kappa_I = 1.63857
+gamma = 0.30873
+q = delta + gamma = 0.3110997
+
+Quadratic roots of g(s)=q: 0.134833156, 3.493622174
+Physical non-washout equilibrium:
+  s* = 0.134833156
+  x* = 0.006590125
+
+Jacobian at non-washout equilibrium:
+[[-0.01206617 -0.3110997 ]
+ [ 0.00969647  0.        ]]
+Eigenvalues: -0.006033087+0.054590953j, -0.006033087-0.054590953j
+Classification: stable focus
+Dimensionless damping/relaxation time 1/|Re(lambda)| = 165.752619
+Dimensionless intrinsic oscillation period 2*pi/|Im(lambda)| = 115.095725
+Intrinsic angular frequency |Im(lambda)| = 0.054590953
+
+Washout equilibrium (s,x)=(1,0):
+  g(1) = 0.526934733
+  eigenvalues = -0.002369700, 0.215835033
+  classification = unstable (one positive eigenvalue)
+
+Global map frequency range: Omega in [0.0272954765, 0.163772859]
+Omega/omega_bio in [0.500, 3.000]
+Representative candidate Omega = 0.085936
+Omega/omega_bio = 1.574
+Forcing period at candidate Omega = 73.114663

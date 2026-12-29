@@ -1,0 +1,183 @@
+DISTINCT BACTERIAL POPULATION STATES UNDER EQUAL-MEAN PERIODIC UV-C FORCING
+Computational supplement | Revision 1
+Everton Granemann Souza and Chiara das Dores do Nascimento
+Correspondence: everton.granemann@ucpel.edu.br
+
+1. Purpose and quick start
+--------------------------
+This archive contains the model, scripts, numerical outputs and checks
+supporting Figures 1-8 and Tables 1-2 of the article, and the numerical
+analyses in the accompanying Supporting Information (Tables S1-S2 and
+Figure S1). All observations in this archive are simulated. All dynamical
+variables and simulation times are dimensionless.
+
+Extract the entire archive. Open a terminal in the directory containing
+this guide. To check the included data without repeating the integrations,
+use Python 3 with NumPy and run the following command before editing files.
+
+    python verify.py
+
+The check validates file hashes, map counts, selected numerical results
+and the match between all 5778 points on the nine supplementary cuts
+and the corresponding entries in the main map. It does not integrate
+the equations. Details of the file checks are given in verify.py.
+See FILES.csv for a file inventory. The data/ directory contains the
+main reference outputs. Scripts are in main/ and the numerical supplement
+is in Boundary_Convergence_Code/.
+
+2. Finding the results
+----------------------
+Study numbers refer to the manuscript. Script prefixes and legacy plot
+names reflect the order in which calculations were developed. Use the
+following correspondence, including the reversed order of Figures 7 and 8
+in the script names. Each numeric directory is under data/output_NN_*.
+
+Manuscript           Script in main/                     Data directory
+Figure 1             02_unforced_reference.py            02
+Figure 2             01_single_run.py                    01
+Table 1              09_revision_checks.py               09/table1.csv
+Section 4.2          03_candidate_convergence.py          03
+                     03_validate_fast.py                 03/steps.txt
+Figures 3 and 4      run_global_maps_v6.py               04
+Section 4.2          10_near_zero.py                      10
+Figure 5a,b          05_bifurcation_cuts.py               05
+Figure 6             06_multistability_basin.py           06
+Screening runs       06_multistability_search.py          06
+Figure 7a-h          08_representative_attractors.py      08
+Figure 8a,b          07_equal_mean_robustness.py          07
+Table 2              09_revision_checks.py               09/table2.csv
+Sections 4.1, 4.4    09_revision_checks.py               09
+
+Tables S1-S2 and Figure S1 have their own README.txt, code, data and
+instructions in Boundary_Convergence_Code/. See Section 5 below.
+
+3. Reading the files
+--------------------
+CSV files are comma-delimited with headers. TXT files give summaries.
+NPZ files are compressed NumPy archives. To load the map without pickle:
+
+    import numpy as np
+    with np.load("data/output_04_global_maps/global_scan.npz",
+                 allow_pickle=False) as g:
+        print(g.files)
+        ratio = g["Omega"] / g["omega_bio"]
+        print(g["lle"].shape, (g["lle"] > 3e-4).sum())
+
+Symbols: s is normalized substrate, x normalized biomass, tau model time,
+A modulation amplitude, Omega angular frequency, ratio or Omega_over_OmegaBio
+the normalized frequency, and lle or lambda_max the finite-time largest
+Lyapunov exponent per unit tau. Thresholds depend on the diagnostic.
+A period of zero means no accepted period in the tested range. It does
+not establish chaos. Refer to Sections 3.1-3.2 for the numerical criteria.
+
+01  trajectory.csv and poincare.csv contain tau, s and x. summary.txt
+    gives the adaptive DOP853 diagnostic. The time series and variational
+    calculations use the full coefficients stored in the script.
+02  growth.csv contains s and g(s). Each trajectory filename identifies
+    the initial s and x. reference_summary.txt gives the local eigenvalues.
+    The figure script uses the rounded reference constants. The full and
+    rounded equilibrium calculations are both provided in directory 09.
+03  Time-window and step checks for the representative positive exponent.
+    Columns in steps.txt: steps per period, exponent, period, mean x,
+    minimum x and maximum x. The three-case comparison is in directory 09.
+04  global_scan.npz has 484 amplitude rows and 724 frequency columns.
+    A and Omega are the axis vectors. lle, period, mean_x, min_x and max_x
+    have shape (484,724). omega_bio, ntrans, nanal and spp record the
+    frequency normalizer, transient, analysis length and steps per period.
+    Figure 3 clips the color range for display only. In Figure 4, periods
+    9-16 share a color. The raw array retains individual periods.
+    The global threshold is 3e-4 in absolute value. Period tests require
+    an exponent below -3e-4. An unclassified pixel has period 0.
+05  Each sweep has 321 values and 40 final stroboscopic biomass samples
+    per value. The first column is the displayed sweep coordinate, using
+    a LaTeX label. Files ending in _lle.csv also give mean biomass.
+06  basin_A060_r210.npz uses rows x0 and columns s0. class_id codes are
+    1 for period 3, 2 for a positive exponent above 5e-4 and 0 for
+    unresolved. lle and mean_x share the same 400 by 400 grid.
+    multistability_screen.csv contains the separate exploratory screen.
+07  The six protocols give the exponent, detected period, mean, extrema
+    and peak-to-peak biomass. robustness_cut.npz contains ratio and four
+    curves. Read the exact array keys with np.load(path).files. The two
+    perturbed gamma keys retain the LaTeX labels of the plots.
+08  case_1 through case_4 match columns a/e through d/h of Figure 7.
+    Arrays tau, s and x contain 40 forcing periods at 300 steps per period.
+    s_strobe and x_strobe are the stroboscopic coordinates and T is the
+    forcing period. The upper panels use the final 20 periods. Summary
+    exponents use separate 600-period windows at 360 steps per period.
+09  table1.csv lists three step sizes at each of three parameter pairs.
+    table2_points.csv lists all 181 frequencies for each of nine cases.
+    table2.csv gives the counts and percentages above 5e-4. The remaining
+    CSVs cover local equilibrium sensitivity, Monod versus Andrews-Haldane
+    growth and the square-wave refinement. Monod is the limit kappa_I
+    equal to positive infinity. The square-wave solver splits each cycle
+    into two constant half-periods.
+10  A separate check of the 176 near-zero points on the nine supplementary
+    cuts. Each point has three integration lengths. recurrence_period
+    records the repetition test alone. map_period also applies the negative
+    exponent threshold. These are additional checks using a specified
+    subset, not a census of the 7329 near-zero map points.
+
+4. Running the main calculations
+--------------------------------
+Reference environment: Linux, Python 3.12.16. The tested Python package
+versions are in requirements.txt. Use a clean working copy of the archive.
+
+    python -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python run_main.py
+
+The default command skips the two large grids. To repeat all main runs:
+
+    python run_main.py --full
+
+The full run includes the two expensive scans. Both commands write to
+main/output_NN_* and leave data/ intact. To rerun only one calculation,
+change to main/ and invoke the script listed in Section 2 with Python.
+Keep dynamics_fast.py next to the scripts. The near-zero check reads
+the adjacent Boundary_Convergence_Code/cuts.csv. Running the main map
+script also creates a redundant CSV export. The archive uses the
+full-precision NPZ file instead. The plotting scripts produce local PDF
+and PNG files. Plot layout may vary with the local font environment.
+
+5. Supporting Information
+--------------------------
+To recalculate the published supplementary counts without a compiler,
+use a working copy and run:
+
+    cd Boundary_Convergence_Code
+    python analyze.py
+
+To repeat the integrations, follow the README in that directory. The
+independent RK4 implementation uses GNU C++ with OpenMP. Figure S1 also
+requires pdfLaTeX, PGF and txfonts. The main article scripts do not
+require LaTeX or a C++ compiler. Running the main driver does not
+automatically repeat the separate supplementary convergence analysis.
+
+6. Provenance and reproducibility
+---------------------------------
+The numerical outputs in data/ were regenerated for this archive. The
+supplementary convergence CSVs are from the accompanying analysis. The
+main archiving scripts export the trajectories used in Figures 1 and 7.
+Figure 7 uses a two-row, four-column layout. Only the final 484 by 724
+map generator is included. Earlier drafts of the same calculation are
+excluded to prevent accidental overwriting of the reference grid.
+
+The deposited basin was computed with the optional vectorized equivalent
+in main/basin_batch.cpp and main/basin_batch.py. This version precomputes
+the shared forcing and resets the tangent after the transient. It gave
+the reported counts and matched 41 evenly spaced checks against the
+Python solver for exponent, mean and period. To run this extra check on
+Linux with GNU C++ and OpenMP, use python basin_batch.py from main/.
+Its output is basin_batch.npz. The portable reference script used by
+run_main.py produces the corresponding basin_A060_r210.npz.
+
+The fixed frequency scale for the scans is 0.054590953. Use the coefficients
+in the scripts rather than rounded figure labels to reproduce the runs.
+Floating-point differences across software and hardware can alter individual
+finite-time estimates, particularly near a transition. Classifications
+and aggregate counts refer to the stated integration settings. No full
+state history is stored for every pixel. The arrays contain the observables
+used to construct the maps, and the solver permits individual reruns.
+
+Paper correspondence: everton.granemann@ucpel.edu.br

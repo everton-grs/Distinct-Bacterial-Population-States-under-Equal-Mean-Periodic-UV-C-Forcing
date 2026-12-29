@@ -1,0 +1,66 @@
+relative_path,article_location,bytes
+README.md,General,3926
+GUIDE.txt,General,10019
+requirements.txt,General,77
+verify.py,General,2634
+run_main.py,General,1346
+main/01_single_run.py,Figure 2,8814
+main/02_unforced_reference.py,Figure 1,5521
+main/03_candidate_convergence.py,Section 4.2,748
+main/03_validate_fast.py,Section 4.2,371
+main/05_bifurcation_cuts.py,Figure 5,2012
+main/06_multistability_basin.py,Figure 6,2510
+main/06_multistability_search.py,Figure 6,1167
+main/07_equal_mean_robustness.py,Figure 8,3309
+main/08_representative_attractors.py,Figure 7,3308
+main/09_revision_checks.py,Tables 1 and 2; Sections 4.1 and 4.4,2933
+main/10_near_zero.py,Section 4.2,961
+main/basin_batch.py,Figure 6,1237
+main/dynamics_fast.py,General,6396
+main/run_global_maps_v6.py,Figures 3 and 4,4378
+main/basin_batch.cpp,Figure 6,2257
+Boundary_Convergence_Code/README.txt,Supporting Information S1 and S2,2763
+Boundary_Convergence_Code/analyze.py,Supporting Information S1 and S2,3122
+Boundary_Convergence_Code/boundary.csv,Supporting Information S1 and S2,18313
+Boundary_Convergence_Code/check.cpp,Supporting Information S1 and S2,2267
+Boundary_Convergence_Code/convergence.py,Supporting Information S1 and S2,3681
+Boundary_Convergence_Code/cuts.csv,Supporting Information S1 and S2,689058
+Boundary_Convergence_Code/figure.py,Supporting Information S1 and S2,2076
+Boundary_Convergence_Code/interval_results.csv,Supporting Information S1 and S2,2915
+Boundary_Convergence_Code/intervals.csv,Supporting Information S1 and S2,3975
+Boundary_Convergence_Code/pairs.csv,Supporting Information S1 and S2,812
+Boundary_Convergence_Code/refined.csv,Supporting Information S1 and S2,28537
+Boundary_Convergence_Code/results.txt,Supporting Information S1 and S2,1349
+data/output_01_single_run/poincare.csv,Figure 2,9008
+data/output_01_single_run/summary.txt,Figure 2,192
+data/output_01_single_run/trajectory.csv,Figure 2,3600083
+data/output_02_unforced_reference/growth.csv,Figure 1,60004
+data/output_02_unforced_reference/reference_summary.txt,Figure 1,1043
+data/output_02_unforced_reference/trajectory_0.08_0.025.csv,Figure 1,120158
+data/output_02_unforced_reference/trajectory_0.3_0.05.csv,Figure 1,120233
+data/output_02_unforced_reference/trajectory_0.55_0.03.csv,Figure 1,120233
+data/output_02_unforced_reference/trajectory_0.8_0.015.csv,Figure 1,120308
+data/output_03_candidate_convergence/candidate_lle_convergence.csv,Section 4.2,1115
+data/output_03_candidate_convergence/steps.txt,Section 4.2,452
+data/output_04_global_maps/global_scan.npz,Figures 3 and 4,10450894
+data/output_04_global_maps/global_summary.txt,Figures 3 and 4,420
+data/output_05_bifurcation_cuts/fig05a_cut_A060_bifurcation.csv,Figure 5,642037
+data/output_05_bifurcation_cuts/fig05a_cut_A060_lle.csv,Figure 5,24313
+data/output_05_bifurcation_cuts/fig05b_cut_r185_bifurcation.csv,Figure 5,642015
+data/output_05_bifurcation_cuts/fig05b_cut_r185_lle.csv,Figure 5,24328
+data/output_06_multistability/basin_A060_r210.npz,Figure 6,765919
+data/output_06_multistability/multistability_screen.csv,Figure 6,25154
+data/output_07_equal_mean_robustness/equal_mean_equal_amplitude_protocols.csv,Figure 8,1119
+data/output_07_equal_mean_robustness/robustness_cut.npz,Figure 8,7382
+data/output_08_representative_attractors/case_1.npz,Figure 7,205856
+data/output_08_representative_attractors/case_2.npz,Figure 7,252725
+data/output_08_representative_attractors/case_3.npz,Figure 7,198149
+data/output_08_representative_attractors/case_4.npz,Figure 7,251786
+data/output_08_representative_attractors/representative_summary.csv,Figure 7,383
+data/output_09_revision_checks/equilibria.csv,Tables 1 and 2; Sections 4.1 and 4.4,1738
+data/output_09_revision_checks/growth_laws.csv,Tables 1 and 2; Sections 4.1 and 4.4,1299
+data/output_09_revision_checks/square_steps.csv,Tables 1 and 2; Sections 4.1 and 4.4,917
+data/output_09_revision_checks/table1.csv,Tables 1 and 2; Sections 4.1 and 4.4,1193
+data/output_09_revision_checks/table2.csv,Tables 1 and 2; Sections 4.1 and 4.4,390
+data/output_09_revision_checks/table2_points.csv,Tables 1 and 2; Sections 4.1 and 4.4,192491
+data/output_10_near_zero/near_zero.csv,Section 4.2,119341
